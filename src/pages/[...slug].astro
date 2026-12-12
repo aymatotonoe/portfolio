@@ -3,18 +3,17 @@ import Layout from '../layouts/Layout.astro';
 import ServiceCards from '../components/ServiceCards.astro';
 import JournalCards from '../components/JournalCards.astro';
 import Bio from '../components/Bio.astro';
-import { services, articles, url } from '../data/content.js';
+import { services, url } from '../data/content.js';
 
 export function getStaticPaths() {
-  const paths = ['about', 'service', 'works', 'journal', 'contact', 'links', ...services.map((item) => `service/${item.slug}`), ...articles.map((item) => `journal/${item.slug}`)];
+  const paths = ['about', 'service', 'works', 'journal', 'contact', 'links', ...services.map((item) => `service/${item.slug}`)];
   return paths.map((slug) => ({ params: { slug } }));
 }
 
 const slug = Astro.params.slug;
 const service = services.find((item) => slug === `service/${item.slug}`);
-const article = articles.find((item) => slug === `journal/${item.slug}`);
 const titles = { about: 'About me', service: 'Service', works: 'Works', journal: 'Journal', contact: 'Contact', links: 'SNS' };
-const title = service?.title || article?.title || titles[slug];
+const title = service?.title || titles[slug];
 const current = slug.startsWith('service') ? 'Service' : slug.startsWith('journal') ? 'Journal' : ({ about: 'About', works: 'Works', contact: 'Contact' })[slug];
 ---
 <Layout title={title} current={current}>
@@ -27,7 +26,6 @@ const current = slug.startsWith('service') ? 'Service' : slug.startsWith('journa
       <p class="notice">外部サービスの正式なURLは未設定です。</p>
       <a class="button" href={url(service.slug === 'writing' ? 'works/' : 'contact/')}>{service.slug === 'writing' ? '執筆実績を見る' : 'お問い合わせへ'} →</a><a class="button outline" href={url('service/')}>サービス一覧へ</a>
     </>}
-    {article && <><img class="banner" src={url(`images/journal-${article.slug}.jpg`)} alt="" /><p class="notice">記事の掲載イメージです。本文・公開先は未設定です。</p><a class="button" href={url('journal/')}>記事一覧へ →</a></>}
     {slug === 'about' && <><Bio showLink={false} /><h2>経歴</h2><p>婦人科・乳腺領域の病棟、内科・生活習慣病クリニックでの看護業務を経験。認定ONPとして栄養学を学び、医療・健康・栄養分野の執筆に取り組んでいます。</p><p class="notice">プロフィール写真は生成された仮画像です。</p><a class="button" href={url('works/')}>実績を見る →</a></>}
     {slug === 'service' && <ServiceCards />}
     {slug === 'works' && <><p>医療・健康・栄養分野の執筆実績</p><h2>医療従事者向け論文情報メールマガジン</h2><p>英語論文の調査・読解・解説原稿の制作。</p><h2>ポートフォリオ</h2><p>公開可能な記事や制作実績を順次掲載する予定です。</p><a class="button" href={url('service/writing/')}>執筆サービスへ →</a></>}

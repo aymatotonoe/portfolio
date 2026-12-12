@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { url } from '../../data/content.js';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('journal');
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { title, image } = article.data;
+const { Content } = await render(article);
+---
+<Layout title={title} current="Journal">
+  <article class="detail">
+    <div class="breadcrumb"><a href={url()}>Home</a> / {title}</div>
+    <h1>{title}</h1>
+    {image && <Image class="banner" src={image} alt="" />}
+    <div class="article-body"><Content /></div>
+    <a class="button" href={url('journal/')}>記事一覧へ →</a>
+  </article>
+</Layout>
+
+<style>
+  .article-body :global(a) {
+    text-decoration: underline;
+  }
+
+  .article-body :global(img) {
+    max-width: 100%;
+    height: auto;
+  }
+</style>

@@ -1,9 +1,21 @@
 ---
-import { articles, url } from '../data/content.js';
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { url } from '../data/content.js';
+
+const articles = (await getCollection('journal')).sort(
+  (first, second) => first.data.order - second.data.order || first.id.localeCompare(second.id),
+);
 ---
 <div class="grid journal">
-  {articles.map((article) => <a class="card" href={url(`journal/${article.slug}/`)}>
-    <img src={url(`images/journal-${article.slug}.jpg`)} alt="" loading="lazy" />
-    <div class="body"><span class="eyebrow">{article.category} / 掲載例</span><h3>{article.title}</h3><span class="arrow" aria-hidden="true">→</span></div>
-  </a>)}
+  {articles.map(({ id, data }) => (
+    <a class="card" href={url(`journal/${id}/`)}>
+      {data.image && <Image src={data.image} alt="" />}
+      <div class="body">
+        <span class="eyebrow">{data.category}{data.example && ' / 掲載例'}</span>
+        <h3>{data.title}</h3>
+        <span class="arrow" aria-hidden="true">→</span>
+      </div>
+    </a>
+  ))}
 </div>

@@ -5,10 +5,4 @@ export const services = [
   { slug: 'learn', label: 'LEARN', title: '動画講座', description: '自分のペースで学ぶ、健康と栄養。', topics: '栄養の基礎・食生活・セルフケア', detail: '動画講座は今後制作予定です。' },
 ];
 
-export const articles = [
-  { slug: 'food', category: '食と栄養', title: '忙しくても整う、毎日の食事' },
-  { slug: 'care', category: '体と心のケア', title: 'なんとなくの不調と、上手につきあうために' },
-  { slug: 'life', category: '暮らしのヒント', title: 'がんばりすぎない、健康習慣のつくり方' },
-];
-
 export const url = (path = '') => `${import.meta.env.BASE_URL.replace(/\/+$/, '')}/${path.replace(/^\/+/, '')}`;
