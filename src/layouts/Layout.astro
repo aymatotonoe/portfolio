@@ -1,0 +1,28 @@
+---
+import '../styles/global.css';
+import { url } from '../data/content.js';
+const { title = 'Nutrition & Life', current = '' } = Astro.props;
+const navigation = [['about/', 'About'], ['service/', 'Service'], ['works/', 'Works'], ['journal/', 'Journal'], ['contact/', 'Contact']];
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="看護と栄養の知識を、毎日の暮らしに活かせる形で。" />
+    <title>{title} | maya.</title>
+  </head>
+  <body>
+    <header>
+      <a class="logo" href={url()}>maya.<small>NUTRITION &amp; LIFE</small></a>
+      <nav aria-label="メインメニュー">
+        {navigation.map(([path, label]) => <a href={url(path)} aria-current={current === label ? 'page' : undefined}>{label}</a>)}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <a class="logo" href={url()}>maya.<small>NUTRITION &amp; LIFE</small></a>
+      <div><a href={url('contact/')}>お問い合わせ</a><a href={url('links/')}>SNS</a></div>
+    </footer>
+  </body>
+</html>

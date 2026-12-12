@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import JournalCards from '../components/JournalCards.astro';
+import Bio from '../components/Bio.astro';
+import { services, articles, url } from '../data/content.js';
+
+export function getStaticPaths() {
+  const paths = ['about', 'service', 'works', 'journal', 'contact', 'links', ...services.map((item) => `service/${item.slug}`), ...articles.map((item) => `journal/${item.slug}`)];
+  return paths.map((slug) => ({ params: { slug } }));
+}
+
+const slug = Astro.params.slug;
+const service = services.find((item) => slug === `service/${item.slug}`);
+const article = articles.find((item) => slug === `journal/${item.slug}`);
+const titles = { about: 'About me', service: 'Service', works: 'Works', journal: 'Journal', contact: 'Contact', links: 'SNS' };
+const title = service?.title || article?.title || titles[slug];
+const current = slug.startsWith('service') ? 'Service' : slug.startsWith('journal') ? 'Journal' : ({ about: 'About', works: 'Works', contact: 'Contact' })[slug];
+---
+<Layout title={title} current={current}>
+  <article class="detail">
+    <div class="breadcrumb"><a href={url()}>Home</a> / {title}</div>
+    <h1>{title}</h1>
+    {service && <>
+      <img class="banner" src={url(`images/${service.slug}.jpg`)} alt="" />
+      <p>{service.description}</p><h2>サービス内容</h2><p>{service.topics}</p><p>{service.detail}</p>
+      <p class="notice">外部サービスの正式なURLは未設定です。</p>
+      <a class="button" href={url(service.slug === 'writing' ? 'works/' : 'contact/')}>{service.slug === 'writing' ? '執筆実績を見る' : 'お問い合わせへ'} →</a><a class="button outline" href={url('service/')}>サービス一覧へ</a>
+    </>}
+    {article && <><img class="banner" src={url(`images/journal-${article.slug}.jpg`)} alt="" /><p class="notice">記事の掲載イメージです。本文・公開先は未設定です。</p><a class="button" href={url('journal/')}>記事一覧へ →</a></>}
+    {slug === 'about' && <><Bio showLink={false} /><h2>経歴</h2><p>婦人科・乳腺領域の病棟、内科・生活習慣病クリニックでの看護業務を経験。認定ONPとして栄養学を学び、医療・健康・栄養分野の執筆に取り組んでいます。</p><p class="notice">プロフィール写真は生成された仮画像です。</p><a class="button" href={url('works/')}>実績を見る →</a></>}
+    {slug === 'service' && <ServiceCards />}
+    {slug === 'works' && <><p>医療・健康・栄養分野の執筆実績</p><h2>医療従事者向け論文情報メールマガジン</h2><p>英語論文の調査・読解・解説原稿の制作。</p><h2>ポートフォリオ</h2><p>公開可能な記事や制作実績を順次掲載する予定です。</p><a class="button" href={url('service/writing/')}>執筆サービスへ →</a></>}
+    {slug === 'journal' && <JournalCards />}
+    {slug === 'contact' && <><p>お仕事のご依頼・ご相談はこちらから。</p><form class="form" id="contact-form" method="post"><label>お名前<input required name="name" autocomplete="name" /></label><label>メールアドレス<input required type="email" name="email" autocomplete="email" /></label><label>お問い合わせ内容<textarea required rows="5" name="message"></textarea></label><button class="button" type="submit" disabled>入力内容を確認する</button><p id="result" role="status"></p></form><noscript><p>入力内容の確認には JavaScript が必要です。</p></noscript><p class="notice">試作品のため、入力情報は送信・保存されません。</p></>}
+    {slug === 'links' && <><p>X・Threads・noteへのリンクを掲載する予定です。</p><a class="button" href={url()}>トップへ戻る</a></>}
+  </article>
+</Layout>
+<script>
+  const form = document.querySelector('#contact-form');
+  if (form instanceof HTMLFormElement) {
+    const button = form.querySelector('button');
+    const result = form.querySelector('#result');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (result) result.textContent = '入力内容を確認しました。実際の送信は行われていません。';
+    });
+    if (button) button.disabled = false;
+  }
+</script>

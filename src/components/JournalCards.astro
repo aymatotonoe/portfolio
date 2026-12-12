@@ -1,0 +1,9 @@
+---
+import { articles, url } from '../data/content.js';
+---
+<div class="grid journal">
+  {articles.map((article) => <a class="card" href={url(`journal/${article.slug}/`)}>
+    <img src={url(`images/journal-${article.slug}.jpg`)} alt="" loading="lazy" />
+    <div class="body"><span class="eyebrow">{article.category} / 掲載例</span><h3>{article.title}</h3><span class="arrow" aria-hidden="true">→</span></div>
+  </a>)}
+</div>
