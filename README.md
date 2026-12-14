@@ -1,7 +1,5 @@
 # maya. | Nutrition & Life
 
-知識を、暮らしの味方に。
-
 看護師・認定ONPの maya. のポートフォリオです。看護師としての臨床経験と栄養の知識を生かし、医療・健康・栄養分野の執筆に取り組んでいます。
 
 [ポートフォリオサイトを見る](https://aymatotonoe.github.io/portfolio/)
