@@ -7,7 +7,14 @@ import { url } from '../data/content.js';
 ---
 <Layout>
   <section class="hero"><div class="copy"><h1>知識を、<br />暮らしの味方に。</h1><p>看護と栄養の知識を、毎日の暮らしに活かせる形で。</p><a class="button" href={url('service/')}>サービスを見る　→</a><a class="button outline" href={url('about/')}>プロフィールへ</a></div><img src={url('images/hero.jpg')} alt="自然光の差す食卓" /></section>
-  <section class="wrap"><div class="heading"><h2>Service</h2><p>看護と栄養の専門性を生かした、4つのサービス。</p></div><ServiceCards /></section>
+  <section class="wrap"><div class="heading"><h2>Service</h2><p>看護と栄養の専門性を生かした、サービス。</p></div><ServiceCards /></section>
+  <section class="wrap"><div class="heading"><h2>Portfolio</h2><p>医療・健康・栄養分野の執筆実績。</p></div>
+    <div class="grid portfolio">
+      <a class="card" href={url('portfolio/')}><div class="body"><span class="eyebrow">NEWSLETTER</span><h3>医療従事者向け論文情報メールマガジン</h3><p>英語論文の調査・読解・解説原稿の制作。</p><span class="arrow" aria-hidden="true">→</span></div></a>
+      <a class="card" href={url('portfolio/')}><div class="body"><span class="eyebrow">COMING SOON</span><h3>記事・制作実績</h3><p>公開可能な記事や制作実績を順次掲載する予定です。</p><span class="arrow" aria-hidden="true">→</span></div></a>
+    </div>
+    <p class="more"><a class="button outline" href={url('portfolio/')}>実績一覧を見る　→</a></p>
+  </section>
   <section class="wrap"><Bio /></section>
   <section class="wrap"><div class="heading"><h2>Journal</h2><p>食・健康・暮らしにまつわるコラム。</p></div><JournalCards /></section>
   <section class="cta"><h2>お仕事のご依頼・ご相談はこちら</h2><p>執筆、ファクトチェック等、お気軽にご相談ください。</p><a class="button" href={url('contact/')}>お問い合わせする　→</a></section>

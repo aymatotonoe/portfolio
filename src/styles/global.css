@@ -38,6 +38,8 @@ nav a[aria-current] { border-bottom: 1px solid var(--green); }
 .stats { border-left: 1px solid var(--line); padding-left: 26px; }
 .stats span { display: block; font: 36px Georgia, serif; color: var(--green); }
 .journal { grid-template-columns: repeat(3, 1fr); }
+.portfolio { grid-template-columns: repeat(2, 1fr); }
+.more { text-align: center; margin: 14px 0 0; }
 .cta { text-align: center; background: #e8ebdf; padding: 32px 20px; }
 .cta h2 { margin: 0; font-size: 25px; }
 footer { display: flex; justify-content: space-between; align-items: center; padding: 20px 4%; gap: 20px; background: #fff; }
@@ -63,6 +65,7 @@ footer div a { margin-left: 14px; }
   .about { grid-template-columns: 1fr; }
   .stats { border-left: 0; display: flex; gap: 30px; padding: 0; }
   .journal { grid-template-columns: 1fr; }
+  .portfolio { grid-template-columns: 1fr; }
   .card .body { padding: 12px; }
   .detail h1 { font-size: 32px; }
 }
