@@ -42,7 +42,7 @@ const current = slug.startsWith('service') ? 'Service' : ({ about: 'About', port
       <h2>執筆実績</h2><PortfolioCards full />
       <h2>サンプル記事</h2><p>noteで公開している記事です。文章の雰囲気を知りたい方は、こちらをご覧ください。</p>
       <NoteCards articles={freeNoteArticles} />
-      <h2>有料記事（note）</h2><p>食事や栄養について、もっと詳しく知りたい方へ。</p>
+      <h2>有料記事</h2><p>食事や栄養について、もっと詳しく知りたい方へ。</p>
       <NoteCards articles={noteArticles} />
       <a class="button" href={url('service/writing/')}>執筆メニューを見る →</a><a class="button outline" href={noteUrl} target="_blank" rel="noopener">noteの記事一覧を見る →</a></>}
   </article>

@@ -16,7 +16,9 @@ a:hover { color: var(--green); }
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #829876; outline-offset: 4px; }
 header { display: flex; align-items: center; justify-content: space-between; padding: 18px 4%; background: #fff; gap: 20px; }
 .logo { font-size: 34px; letter-spacing: 3px; white-space: nowrap; }
-.logo small { font-size: 11px; letter-spacing: 2px; margin-left: 14px; }
+.logo { display: inline-flex; align-items: center; }
+/* サイト名の後ろの肩書き。左の線が「|」の代わり */
+.logo small { font-size: 14px; line-height: 1.6; letter-spacing: 1px; margin-left: 12px; padding-left: 14px; border-left: 1px solid #a9ada2; }
 nav { display: flex; gap: 25px; flex-wrap: wrap; font-size: 14px; }
 nav a[aria-current] { border-bottom: 1px solid var(--green); }
 .hero { display: grid; grid-template-columns: 43% 57%; min-height: 385px; background: #f1eee7; }
@@ -79,7 +81,8 @@ footer div a { margin-left: 14px; }
 @media (max-width: 760px) {
   header, footer { flex-wrap: wrap; }
   nav { gap: 14px; }
-  .logo small { font-size: 9px; }
+  .logo { font-size: 28px; }
+  .logo small { font-size: 12px; }
   .hero { grid-template-columns: 1fr; }
   .hero .copy { padding: 30px 6%; }
   .hero h1 { font-size: min(30px, 8vw); }
