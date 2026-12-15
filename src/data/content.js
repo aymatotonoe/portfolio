@@ -34,7 +34,6 @@ export const freeNoteArticles = [
 // 実績一覧。新しい実績は先頭に追加する（トップページには先頭から4件を表示）。
 // link: 公開記事のURL（任意）。指定すると、カードから記事を新しいタブで開く。
 export const portfolio = [
-  { label: 'NEWSLETTER', title: '医療従事者向け論文情報メールマガジン', description: '英語論文の調査・読解・解説原稿の制作。' },
   { label: 'NOTE', title: 'noteでの記事執筆', description: '食事・栄養・健康をテーマにした記事を執筆・公開しています。', link: noteUrl },
 ];
 
@@ -42,7 +41,7 @@ export const portfolio = [
 export const profile = {
   genres: ['生活習慣病', '栄養と食生活の関係', '血液検査データ解説', '健康診断の解説', '女性の健康について', '予防医療・健康管理'],
   tasks: ['キーワード選定', '文献調査', '構成作成', '記事執筆', '原稿の確認', '画像選定', 'WordPress入稿', 'Canvaで簡単な図式作成'],
-  works: ['医師向けメールマガジンの原稿執筆（継続依頼あり）'],
+  works: [],
   career: [
     { term: '2018年', text: '私立大学看護学部卒業、看護師免許取得' },
     { term: '2018〜2021年', text: '私立大学病院・病棟勤務（婦人科・乳腺外科）' },

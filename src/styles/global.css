@@ -39,7 +39,8 @@ nav a[aria-current] { border-bottom: 1px solid var(--green); }
 .stats span { display: block; font: 36px Georgia, serif; color: var(--green); }
 .journal, .notes { grid-template-columns: repeat(3, 1fr); }
 .service, .portfolio, .menus { grid-template-columns: repeat(2, 1fr); }
-/* サービスが1件だけのときは、横長のカードで表示する */
+/* サービスや実績が1件だけのときは、横幅いっぱいのカードで表示する */
+.portfolio .card:only-child { grid-column: 1 / -1; }
 .service .card:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
 .menus .card:first-child { grid-column: 1 / -1; }
 .journal .card img, .notes .card img { aspect-ratio: 1240 / 649; }
