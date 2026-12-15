@@ -3,7 +3,7 @@ import { url } from '../data/content.js';
 const { showLink = true } = Astro.props;
 ---
 <div class="about">
-  <img src={url('images/portrait.jpg')} alt="仮のイメージ写真" loading="lazy" />
+  <img src={url('images/profile.jpg')} alt="西垣まやの似顔絵イラスト" loading="lazy" />
   <div><h2>About me</h2><p>看護師としての臨床経験と栄養の専門知識を生かし、無理なく続けられる健康づくりをテーマに活動しています。</p><p>看護師・認定ONP</p>{showLink && <a href={url('about/')}>プロフィールを見る →</a>}</div>
   <div class="stats"><p>看護師経験<span>8年</span></p><p>食事記録確認<span>15,000件</span></p></div>
 </div>

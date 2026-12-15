@@ -35,7 +35,7 @@ const current = slug.startsWith('service') ? 'Service' : ({ about: 'About', port
       </> : <p class="notice">外部サービスの正式なURLは未設定です。</p>}
       {service.slug === 'writing' ? <a class="button" href={url('portfolio/')}>執筆実績を見る →</a> : <ContactLink class="button">お問い合わせへ →</ContactLink>}<a class="button outline" href={url('service/')}>サービス一覧へ</a>
     </>}
-    {slug === 'about' && <><Bio showLink={false} /><h2>経歴</h2><p>婦人科・乳腺領域の病棟、内科・生活習慣病クリニックでの看護業務を経験。認定ONPとして栄養学を学び、医療・健康・栄養分野の執筆に取り組んでいます。</p><p class="notice">プロフィール写真は生成された仮画像です。</p><a class="button" href={url('portfolio/')}>実績を見る →</a></>}
+    {slug === 'about' && <><Bio showLink={false} /><h2>経歴</h2><p>婦人科・乳腺領域の病棟、内科・生活習慣病クリニックでの看護業務を経験。認定ONPとして栄養学を学び、医療・健康・栄養分野の執筆に取り組んでいます。</p><a class="button" href={url('portfolio/')}>実績を見る →</a></>}
     {slug === 'service' && <ServiceCards />}
     {slug === 'portfolio' && <><p>医療・健康・栄養分野の執筆実績と、実際にお読みいただける記事を紹介しています。</p>
       <h2>執筆実績</h2><PortfolioCards />
