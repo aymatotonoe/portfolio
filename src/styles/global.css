@@ -57,6 +57,11 @@ footer div a { margin-left: 14px; }
 .detail .banner { width: 100%; height: auto; max-height: 330px; object-fit: cover; }
 .detail h2 { margin-top: 35px; border-bottom: 1px solid var(--line); }
 .detail .about h2 { margin-top: 0; border-bottom: 0; }
+.about h2.lead { font-size: 25px; line-height: 1.5; }
+.profile-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 0 35px; }
+.facts { display: grid; grid-template-columns: 8em 1fr; gap: 6px 20px; }
+.facts dt { color: var(--green); }
+.facts dd { margin: 0; }
 .notice { background: #eeeee6; padding: 16px 20px; font-size: 13px; }
 @media (max-width: 760px) {
   header, footer { flex-wrap: wrap; }
@@ -74,5 +79,6 @@ footer div a { margin-left: 14px; }
   .portfolio, .menus, .notes, .service .card:only-child { grid-template-columns: 1fr; }
   .card .body { padding: 12px; }
   .detail h1 { font-size: 32px; }
+  .profile-lists { grid-template-columns: 1fr; }
 }
 @media (max-width: 380px) { .grid { grid-template-columns: 1fr; } }

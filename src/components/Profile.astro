@@ -1,0 +1,18 @@
+---
+import ContactLink from './ContactLink.astro';
+import { profile, url } from '../data/content.js';
+---
+<div class="profile-lists">
+  <section><h2>得意ジャンル</h2><ul>{profile.genres.map((item) => <li>{item}</li>)}</ul></section>
+  <section><h2>対応可能な業務</h2><ul>{profile.tasks.map((item) => <li>{item}</li>)}</ul></section>
+</div>
+<h2>執筆実績</h2>
+<ul>{profile.works.map((item) => <li>{item}</li>)}</ul>
+<h2>経歴・資格</h2>
+<p>婦人科・乳腺領域の病棟、内科・生活習慣病クリニックでの看護業務を経験。認定ONPとして栄養学を学び、医療・健康・栄養分野の執筆に取り組んでいます。</p>
+<dl class="facts">{profile.career.map(({ term, text }) => <><dt>{term}</dt><dd>{text}</dd></>)}</dl>
+<p>{profile.careerNote}</p>
+<h2>稼働時間</h2>
+<dl class="facts">{profile.hours.map(({ term, text }) => <><dt>{term}</dt><dd>{text}</dd></>)}</dl>
+<p>お気軽にご相談ください。</p>
+<a class="button" href={url('service/writing/')}>執筆メニューを見る →</a><a class="button outline" href={url('portfolio/')}>実績を見る →</a><ContactLink class="button outline">お問い合わせ →</ContactLink>
