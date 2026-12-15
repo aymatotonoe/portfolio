@@ -1,0 +1,8 @@
+---
+import { writingMenus } from '../data/content.js';
+---
+<div class="grid menus">
+  {writingMenus.map((menu) => <a class="card" href={menu.link} target="_blank" rel="noopener">
+    <div class="body"><h3>{menu.title}</h3><p>{menu.description}</p><p class="price">{menu.price}</p><span class="more-link">ランサーズで詳細を見る →</span></div>
+  </a>)}
+</div>

@@ -4,6 +4,7 @@ import ServiceCards from '../components/ServiceCards.astro';
 import JournalCards from '../components/JournalCards.astro';
 import PortfolioCards from '../components/PortfolioCards.astro';
 import ContactLink from '../components/ContactLink.astro';
+import WritingMenus from '../components/WritingMenus.astro';
 import Bio from '../components/Bio.astro';
 import { services, url } from '../data/content.js';
 
@@ -25,7 +26,13 @@ const current = slug.startsWith('service') ? 'Service' : slug.startsWith('journa
     {service && <>
       <img class="banner" src={url(`images/${service.slug}.jpg`)} alt="" />
       <p>{service.description}</p><h2>サービス内容</h2><p>{service.topics}</p><p>{service.detail}</p>
-      <p class="notice">外部サービスの正式なURLは未設定です。</p>
+      {service.slug === 'writing' ? <>
+        <h2>執筆メニュー</h2><p>ご依頼はランサーズで受け付けています。分野をお選びください。</p>
+        <WritingMenus />
+        <p class="notice">表示の料金は、2,000字程度・納期7日・修正2回までの場合です。文字数の多いプランもあります。最新の料金と納期は、ランサーズの各ページでご確認ください。</p>
+        <h2>ご依頼の流れ</h2>
+        <ol><li>ご相談・ヒアリング</li><li>記事テーマ・制作範囲の確認</li><li>文献調査・記事構成の作成</li><li>記事執筆</li><li>原稿提出・修正</li><li>納品</li></ol>
+      </> : <p class="notice">外部サービスの正式なURLは未設定です。</p>}
       {service.slug === 'writing' ? <a class="button" href={url('portfolio/')}>執筆実績を見る →</a> : <ContactLink class="button">お問い合わせへ →</ContactLink>}<a class="button outline" href={url('service/')}>サービス一覧へ</a>
     </>}
     {slug === 'about' && <><Bio showLink={false} /><h2>経歴</h2><p>婦人科・乳腺領域の病棟、内科・生活習慣病クリニックでの看護業務を経験。認定ONPとして栄養学を学び、医療・健康・栄養分野の執筆に取り組んでいます。</p><p class="notice">プロフィール写真は生成された仮画像です。</p><a class="button" href={url('portfolio/')}>実績を見る →</a></>}

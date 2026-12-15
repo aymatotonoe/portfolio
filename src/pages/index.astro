@@ -8,7 +8,7 @@ import Bio from '../components/Bio.astro';
 import { url } from '../data/content.js';
 ---
 <Layout>
-  <section class="hero"><div class="copy"><h1>知識を、<br />暮らしの味方に。</h1><p>看護と栄養の知識を、毎日の暮らしに活かせる形で。</p><a class="button" href={url('service/')}>サービスを見る　→</a><a class="button outline" href={url('about/')}>プロフィールへ</a></div><img src={url('images/hero.jpg')} alt="自然光の差す食卓" /></section>
+  <section class="hero"><div class="copy"><h1>医療・栄養の記事を、<br />看護師が書く。</h1><p>臨床経験8年の看護師・認定ONPが、国内外の医学論文をもとに、文献調査から執筆まで一貫して対応します。</p><a class="button" href={url('service/writing/')}>執筆メニューを見る　→</a><a class="button outline" href={url('portfolio/')}>執筆実績を見る</a></div><img src={url('images/hero.jpg')} alt="自然光の差す食卓" /></section>
   <section class="wrap"><div class="heading"><h2>Service</h2><p>看護と栄養の専門性を生かした、サービス。</p></div><ServiceCards /></section>
   <section class="wrap"><div class="heading"><h2>Portfolio</h2><p>医療・健康・栄養分野の執筆実績。</p></div>
     <PortfolioCards limit={4} href="portfolio/" />
@@ -16,5 +16,5 @@ import { url } from '../data/content.js';
   </section>
   <section class="wrap"><Bio /></section>
   <section class="wrap"><div class="heading"><h2>Journal</h2><p>食・健康・暮らしにまつわるコラム。</p></div><JournalCards /></section>
-  <section class="cta"><h2>お仕事のご依頼・ご相談はこちら</h2><p>執筆、ファクトチェック等、お気軽にご相談ください。</p><ContactLink class="button">お問い合わせする　→</ContactLink></section>
+  <section class="cta"><h2>ファクトチェックやその他のご相談はこちら</h2><p>執筆のご依頼は、<a href={url('service/writing/')}>執筆メニュー</a>からお願いします。</p><ContactLink class="button">お問い合わせする　→</ContactLink></section>
 </Layout>

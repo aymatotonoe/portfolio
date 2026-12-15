@@ -7,6 +7,15 @@ const allServices = [
 ];
 export const services = allServices.filter((service) => !service.hidden);
 
+// 執筆メニュー。link は依頼の受付先（現在はランサーズの各パッケージ）。
+export const writingMenus = [
+  { title: '医療・健康・栄養の記事', description: '国内外の医学論文をもとに、幅広いテーマに対応します。', price: '10,000円〜', link: 'https://www.lancers.jp/menu/detail/1353922' },
+  { title: '糖尿病・生活習慣病の記事', description: '生活習慣病クリニックでの5年の経験を活かして執筆します。', price: '15,000円〜', link: 'https://www.lancers.jp/menu/detail/1361141' },
+  { title: '婦人科疾患・女性の健康の記事', description: '婦人科・乳腺病棟での3年の経験を活かして執筆します。', price: '10,000円〜', link: 'https://www.lancers.jp/menu/detail/1361143' },
+  { title: '食品・サプリメントの記事', description: 'メーカー向けに、成分や研究をわかりやすく解説します。', price: '15,000円〜', link: 'https://www.lancers.jp/menu/detail/1360534' },
+  { title: '栄養・美容のコラム', description: '雑誌やWebメディア向けに、根拠のある読みものを制作します。', price: '10,000円〜', link: 'https://www.lancers.jp/menu/detail/1361450' },
+];
+
 // 実績一覧。新しい実績は先頭に追加する（トップページには先頭から4件を表示）。
 // link: 公開記事のURL（任意）。指定すると、カードから記事を新しいタブで開く。
 export const portfolio = [
