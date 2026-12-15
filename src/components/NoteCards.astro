@@ -1,0 +1,9 @@
+---
+import { noteArticles, url } from '../data/content.js';
+---
+<div class="grid notes">
+  {noteArticles.map((article) => <a class="card" href={article.link} target="_blank" rel="noopener">
+    {article.image && <img src={url(article.image)} alt="" loading="lazy" />}
+    <div class="body"><h3>{article.title}</h3><p>{article.description}</p><p class="price">{article.price}</p><span class="more-link">noteで読む →</span></div>
+  </a>)}
+</div>

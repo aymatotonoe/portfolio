@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import ContactLink from '../components/ContactLink.astro';
-import { url } from '../data/content.js';
+import { noteUrl, url } from '../data/content.js';
 const { title = 'Nishigaki Maya', current = '' } = Astro.props;
 const navigation = [['service/', 'Service'], ['portfolio/', 'Portfolio'], ['about/', 'About'], ['journal/', 'Journal']];
 ---
@@ -24,7 +24,7 @@ const navigation = [['service/', 'Service'], ['portfolio/', 'Portfolio'], ['abou
     <main id="main"><slot /></main>
     <footer>
       <a class="logo" href={url()}>西垣まや</a>
-      <div><ContactLink>お問い合わせ</ContactLink><a href={url('links/')}>SNS</a></div>
+      <div><ContactLink>お問い合わせ</ContactLink><a href={noteUrl} target="_blank" rel="noopener">note</a></div>
     </footer>
   </body>
 </html>

@@ -3,6 +3,7 @@ title: なんとなくの不調と、上手につきあうために
 category: 体と心のケア
 image: ./cover.jpg
 example: true
+draft: true
 order: 2
 ---
 

@@ -4,6 +4,10 @@ import { contactFormUrl } from './src/data/content.js';
 export default defineConfig({
   site: 'https://aymatotonoe.github.io',
   base: '/site',
-  // 以前のContactページのURLを開いた人も、フォームへ移動させる。
-  redirects: { '/contact': contactFormUrl },
+  // 廃止したページのURLを開いた人を、代わりのページへ移動させる。
+  redirects: {
+    '/contact': contactFormUrl,
+    '/links': '/site/',
+    '/service/read': '/site/journal/',
+  },
 });

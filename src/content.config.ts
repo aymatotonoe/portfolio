@@ -13,6 +13,7 @@ const journal = defineCollection({
     category: z.string().min(1),
     image: image().optional(),
     example: z.boolean().default(false),
+    draft: z.boolean().default(false),
     order: z.number().int().default(0),
   }),
 });

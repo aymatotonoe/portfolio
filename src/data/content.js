@@ -2,7 +2,6 @@
 const allServices = [
   { slug: 'writing', label: 'WRITE', title: '医療・栄養ライティング', description: '医学的根拠に基づき、専門的な内容をわかりやすい記事に。', topics: '記事執筆・文献調査・ファクトチェック', detail: '医療・栄養・美容・生活習慣病・女性の健康等の記事制作に対応します。' },
   { slug: 'consult', hidden: true, label: 'CONSULT', title: '栄養カウンセリング', description: '食事や生活習慣のお悩みに寄り添う個別相談。', topics: '食事記録の振り返り・生活習慣の相談', detail: 'ココナラでの相談サービスを予定しています。診断や治療ではなく、日々の食生活を考えるための相談です。' },
-  { slug: 'read', label: 'READ', title: 'note有料記事', description: '食事・体調管理・暮らしの工夫を、より深く学ぶ。', topics: '栄養学・健康・セルフケア', detail: 'noteで公開する読みものや有料コンテンツをまとめる予定です。' },
   { slug: 'learn', hidden: true, label: 'LEARN', title: '動画講座', description: '自分のペースで学ぶ、健康と栄養。', topics: '栄養の基礎・食生活・セルフケア', detail: '動画講座は今後制作予定です。' },
 ];
 export const services = allServices.filter((service) => !service.hidden);
@@ -16,11 +15,27 @@ export const writingMenus = [
   { title: '栄養・美容のコラム', description: '雑誌やWebメディア向けに、根拠のある読みものを制作します。', price: '10,000円〜', link: 'https://www.lancers.jp/menu/detail/1361450' },
 ];
 
+// note のプロフィールと、Journalページに載せる有料記事。価格を変えたときは、ここも直す。
+// image: サムネイル（任意）。public/images/ に置いた画像を指定する。
+export const noteUrl = 'https://note.com/ayma_totonoe';
+export const noteArticles = [
+  { title: 'PCOSとインスリン抵抗性の関係｜妊娠・検査・食事について看護師が解説', description: 'ガイドラインと看護師の経験をもとに、確認したいことや、食事・生活習慣の見直し方を整理しました。', price: '480円', image: 'images/note-pcos.jpg', link: 'https://note.com/ayma_totonoe/n/n38bc7d477256' },
+  { title: '何を食べたらいい？から卒業する。食事の正解探しをやめるための7つの視点', description: '約15,000件の食事記録を見てきた経験をもとに、自分の食生活を整理する考え方と実践方法をまとめました。', price: '500円', image: 'images/note-7-viewpoints.jpg', link: 'https://note.com/ayma_totonoe/n/nb3db906df39c' },
+  { title: 'ダイエット中でも甘いものを楽しみながら身体を整える7つのルール', description: '甘いものを我慢するのではなく、上手につきあうために普段意識している工夫を紹介します。', price: '480円', image: 'images/note-7-rules.jpg', link: 'https://note.com/ayma_totonoe/n/nf1c6b8372775' },
+];
+
+// Journalに載せる note の無料記事。
+export const freeNoteArticles = [
+  { title: 'オーソモレキュラーが世間にあまり浸透していない理由', image: 'images/note-orthomolecular.jpg', link: 'https://note.com/ayma_totonoe/n/n683db5589d03' },
+  { title: '３食カップラーメンの患者さんから学んだこと', image: 'images/note-cup-ramen.jpg', link: 'https://note.com/ayma_totonoe/n/n306490ee9ca9' },
+  { title: '甘いものがやめられないのはエネルギー不足のサイン？', image: 'images/note-sweets.jpg', link: 'https://note.com/ayma_totonoe/n/n32e400acaae0' },
+];
+
 // 実績一覧。新しい実績は先頭に追加する（トップページには先頭から4件を表示）。
 // link: 公開記事のURL（任意）。指定すると、カードから記事を新しいタブで開く。
 export const portfolio = [
   { label: 'NEWSLETTER', title: '医療従事者向け論文情報メールマガジン', description: '英語論文の調査・読解・解説原稿の制作。' },
-  { label: 'COMING SOON', title: '記事・制作実績', description: '公開可能な記事や制作実績を順次掲載する予定です。' },
+  { label: 'NOTE', title: 'noteでの記事執筆', description: '食事・栄養・健康をテーマにした記事を執筆・公開しています。', link: noteUrl },
 ];
 
 // お問い合わせ用GoogleフォームのURL。サイト内のお問い合わせリンクは、すべてここを開く。
