@@ -2,8 +2,7 @@
 import '../styles/global.css';
 import ContactLink from '../components/ContactLink.astro';
 import { noteUrl, url } from '../data/content.js';
-// overlay: ヘッダーを透明にして、先頭のheroの絵に重ねる（Top用）。
-const { title = '', current = '', overlay = false } = Astro.props;
+const { title = '', current = '' } = Astro.props;
 const navigation = [['service/', 'Service'], ['portfolio/', 'Portfolio'], ['about/', 'About']];
 ---
 <!doctype html>
@@ -14,7 +13,7 @@ const navigation = [['service/', 'Service'], ['portfolio/', 'Portfolio'], ['abou
     <meta name="description" content="栄養・看護師ライター 西垣まやの公式サイト" />
     <title>{title ? `${title} | 西垣まや` : '西垣まや | 栄養 × 看護師ライター'}</title>
   </head>
-  <body class:list={{ overlay }}>
+  <body>
     <header>
       <a class="logo" href={url()}>西垣まや<small>栄養 × 看護師ライター</small></a>
       <nav aria-label="メインメニュー">

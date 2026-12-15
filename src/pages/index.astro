@@ -5,11 +5,10 @@ import NoteCards from '../components/NoteCards.astro';
 import PortfolioCards from '../components/PortfolioCards.astro';
 import ContactLink from '../components/ContactLink.astro';
 import Bio from '../components/Bio.astro';
-import Hero from '../components/Hero.astro';
 import { freeNoteArticles, url } from '../data/content.js';
 ---
-<Layout overlay>
-  <Hero />
+<Layout>
+  <section class="hero"><div class="copy"><h1>栄養と医療の知識を<br />暮らしに役立つカタチに</h1><p>臨床経験8年の看護師・認定ONPが、国内外の医学論文をもとに、文献調査から執筆まで一貫して対応します。</p><a class="button" href={url('service/writing/')}>執筆メニューを見る　→</a><a class="button outline" href={url('portfolio/')}>執筆実績を見る</a></div><img src={url('images/hero-breakfast.jpg')} alt="自然光の差す食卓に並んだ、パンと卵とサラダの朝食" /></section>
   <section class="wrap"><div class="heading"><h2>Service</h2><p>看護と栄養の専門性を生かした、サービス。</p></div><ServiceCards /></section>
   <section class="wrap"><div class="heading"><h2>Portfolio</h2><p>医療・健康・栄養分野の執筆実績。</p></div>
     <PortfolioCards limit={4} href="portfolio/" />
