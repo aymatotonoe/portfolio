@@ -1,0 +1,19 @@
+---
+import { url, writingMenus } from '../data/content.js';
+---
+<section class="hero">
+  <img class="scene" src={url('images/hero-2400.webp')} srcset={`${url('images/hero-1400.webp')} 1400w, ${url('images/hero-2400.webp')} 2400w`} sizes="(max-width: 760px) 200vw, 100vw" width="2400" height="1350" alt="" fetchpriority="high" />
+  <div class="inner">
+    <div class="copy">
+      <h1>栄養と医療の知識を<br /><strong>暮らしに役立つカタチに</strong></h1>
+      <p>臨床経験8年の看護師・認定ONPが、国内外の医学論文をもとに、文献調査から執筆まで一貫して対応します。</p>
+      <a class="button white" href={url('portfolio/')}>執筆実績を見る　→</a>
+    </div>
+    <div class="panel">
+      <h2>執筆のご依頼</h2>
+      <p>分野を選んで、ご依頼いただけます。</p>
+      <ul>{writingMenus.slice(0, 3).map((menu) => <li><a href={menu.link} target="_blank" rel="noopener"><span>{menu.title}</span><span class="from">{menu.price}</span></a></li>)}</ul>
+      <a class="button" href={url('service/writing/')}>執筆メニューを見る　→</a>
+    </div>
+  </div>
+</section>
