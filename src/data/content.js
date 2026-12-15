@@ -14,7 +14,7 @@ export const portfolio = [
   { label: 'COMING SOON', title: '記事・制作実績', description: '公開可能な記事や制作実績を順次掲載する予定です。' },
 ];
 
-// お問い合わせ用GoogleフォームのURL。空の間は、Contactページに「準備中」と表示する。
+// お問い合わせ用GoogleフォームのURL。サイト内のお問い合わせリンクは、すべてここを開く。
 export const contactFormUrl = 'https://forms.gle/RH5JQa9PaHd4EaBV8';
 
 export const url = (path = '') => `${import.meta.env.BASE_URL.replace(/\/+$/, '')}/${path.replace(/^\/+/, '')}`;

@@ -1,8 +1,9 @@
 ---
 import '../styles/global.css';
+import ContactLink from '../components/ContactLink.astro';
 import { url } from '../data/content.js';
 const { title = 'Nishigaki Maya', current = '' } = Astro.props;
-const navigation = [['service/', 'Service'], ['portfolio/', 'Portfolio'], ['about/', 'About'], ['journal/', 'Journal'], ['contact/', 'Contact']];
+const navigation = [['service/', 'Service'], ['portfolio/', 'Portfolio'], ['about/', 'About'], ['journal/', 'Journal']];
 ---
 <!doctype html>
 <html lang="ja">
@@ -17,12 +18,13 @@ const navigation = [['service/', 'Service'], ['portfolio/', 'Portfolio'], ['abou
       <a class="logo" href={url()}>西垣まや</a>
       <nav aria-label="メインメニュー">
         {navigation.map(([path, label]) => <a href={url(path)} aria-current={current === label ? 'page' : undefined}>{label}</a>)}
+        <ContactLink>Contact</ContactLink>
       </nav>
     </header>
     <main id="main"><slot /></main>
     <footer>
       <a class="logo" href={url()}>西垣まや</a>
-      <div><a href={url('contact/')}>お問い合わせ</a><a href={url('links/')}>SNS</a></div>
+      <div><ContactLink>お問い合わせ</ContactLink><a href={url('links/')}>SNS</a></div>
     </footer>
   </body>
 </html>

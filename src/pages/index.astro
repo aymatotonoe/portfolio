@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ServiceCards from '../components/ServiceCards.astro';
 import JournalCards from '../components/JournalCards.astro';
 import PortfolioCards from '../components/PortfolioCards.astro';
+import ContactLink from '../components/ContactLink.astro';
 import Bio from '../components/Bio.astro';
 import { url } from '../data/content.js';
 ---
@@ -15,5 +16,5 @@ import { url } from '../data/content.js';
   </section>
   <section class="wrap"><Bio /></section>
   <section class="wrap"><div class="heading"><h2>Journal</h2><p>食・健康・暮らしにまつわるコラム。</p></div><JournalCards /></section>
-  <section class="cta"><h2>お仕事のご依頼・ご相談はこちら</h2><p>執筆、ファクトチェック等、お気軽にご相談ください。</p><a class="button" href={url('contact/')}>お問い合わせする　→</a></section>
+  <section class="cta"><h2>お仕事のご依頼・ご相談はこちら</h2><p>執筆、ファクトチェック等、お気軽にご相談ください。</p><ContactLink class="button">お問い合わせする　→</ContactLink></section>
 </Layout>
