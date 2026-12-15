@@ -1,7 +1,7 @@
 ---
 import { services, url } from '../data/content.js';
 ---
-<div class="grid">
+<div class="grid service">
   {services.map((service) => <a class="card" href={url(`service/${service.slug}/`)}>
     <img src={url(`images/${service.slug}.jpg`)} alt="" loading="lazy" />
     <div class="body"><span class="eyebrow">{service.label}</span><h3>{service.title}</h3><p>{service.description}</p><span class="arrow" aria-hidden="true">→</span></div>

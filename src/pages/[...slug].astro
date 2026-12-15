@@ -2,8 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import ServiceCards from '../components/ServiceCards.astro';
 import JournalCards from '../components/JournalCards.astro';
+import PortfolioCards from '../components/PortfolioCards.astro';
 import Bio from '../components/Bio.astro';
-import { services, url } from '../data/content.js';
+import { contactFormUrl, services, url } from '../data/content.js';
 
 export function getStaticPaths() {
   const paths = ['about', 'service', 'portfolio', 'journal', 'contact', 'links', ...services.map((item) => `service/${item.slug}`)];
@@ -28,21 +29,13 @@ const current = slug.startsWith('service') ? 'Service' : slug.startsWith('journa
     </>}
     {slug === 'about' && <><Bio showLink={false} /><h2>経歴</h2><p>婦人科・乳腺領域の病棟、内科・生活習慣病クリニックでの看護業務を経験。認定ONPとして栄養学を学び、医療・健康・栄養分野の執筆に取り組んでいます。</p><p class="notice">プロフィール写真は生成された仮画像です。</p><a class="button" href={url('portfolio/')}>実績を見る →</a></>}
     {slug === 'service' && <ServiceCards />}
-    {slug === 'portfolio' && <><p>医療・健康・栄養分野の執筆実績</p><h2>医療従事者向け論文情報メールマガジン</h2><p>英語論文の調査・読解・解説原稿の制作。</p><h2>ポートフォリオ</h2><p>公開可能な記事や制作実績を順次掲載する予定です。</p><a class="button" href={url('service/writing/')}>執筆サービスへ →</a></>}
+    {slug === 'portfolio' && <><p>医療・健康・栄養分野の執筆実績</p><PortfolioCards /><a class="button" href={url('service/writing/')}>執筆サービスへ →</a></>}
     {slug === 'journal' && <JournalCards />}
-    {slug === 'contact' && <><p>お仕事のご依頼・ご相談はこちらから。</p><form class="form" id="contact-form" method="post"><label>お名前<input required name="name" autocomplete="name" /></label><label>メールアドレス<input required type="email" name="email" autocomplete="email" /></label><label>お問い合わせ内容<textarea required rows="5" name="message"></textarea></label><button class="button" type="submit" disabled>入力内容を確認する</button><p id="result" role="status"></p></form><noscript><p>入力内容の確認には JavaScript が必要です。</p></noscript><p class="notice">試作品のため、入力情報は送信・保存されません。</p></>}
+    {slug === 'contact' && <><p>執筆、ファクトチェック等のご依頼・ご相談を承ります。</p>
+      {contactFormUrl
+        ? <><p>下のボタンから、お問い合わせフォーム（Googleフォーム）をご利用ください。新しいタブで開きます。</p><a class="button" href={contactFormUrl} target="_blank" rel="noopener">お問い合わせフォームを開く →</a></>
+        : <p class="notice">お問い合わせフォームは準備中です。</p>}
+    </>}
     {slug === 'links' && <><p>X・Threads・noteへのリンクを掲載する予定です。</p><a class="button" href={url()}>トップへ戻る</a></>}
   </article>
 </Layout>
-<script>
-  const form = document.querySelector('#contact-form');
-  if (form instanceof HTMLFormElement) {
-    const button = form.querySelector('button');
-    const result = form.querySelector('#result');
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (result) result.textContent = '入力内容を確認しました。実際の送信は行われていません。';
-    });
-    if (button) button.disabled = false;
-  }
-</script>

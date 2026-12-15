@@ -1,0 +1,15 @@
+---
+import { portfolio, url } from '../data/content.js';
+// limit: 表示件数（省略時はすべて）。href: link の無い実績のリンク先（省略時はリンクなし）。
+const { limit, href } = Astro.props;
+---
+<div class="grid portfolio">
+  {portfolio.slice(0, limit).map((item) => {
+    const target = item.link || (href && url(href));
+    const Tag = target ? 'a' : 'div';
+    const external = item.link ? { target: '_blank', rel: 'noopener' } : {};
+    return <Tag class="card" href={target} {...external}>
+      <div class="body"><span class="eyebrow">{item.label}</span><h3>{item.title}</h3><p>{item.description}</p>{target && <span class="arrow" aria-hidden="true">→</span>}</div>
+    </Tag>;
+  })}
+</div>
