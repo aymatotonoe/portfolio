@@ -15,20 +15,20 @@ export const writingMenus = [
   { title: '栄養・美容のコラム', description: '雑誌やWebメディア向けに、根拠のある読みものを制作します。', price: '10,000円〜', link: 'https://www.lancers.jp/menu/detail/1361450' },
 ];
 
-// note のプロフィールと、Journalページに載せる有料記事。価格を変えたときは、ここも直す。
+// note のプロフィールと、Portfolioページに載せる有料記事。価格を変えたときは、ここも直す。
 // image: サムネイル（任意）。public/images/ に置いた画像を指定する。
 export const noteUrl = 'https://note.com/ayma_totonoe';
 export const noteArticles = [
-  { title: 'PCOSとインスリン抵抗性の関係｜妊娠・検査・食事について看護師が解説', description: 'ガイドラインと看護師の経験をもとに、確認したいことや、食事・生活習慣の見直し方を整理しました。', price: '480円', image: 'images/note-pcos.jpg', link: 'https://note.com/ayma_totonoe/n/n38bc7d477256' },
-  { title: '何を食べたらいい？から卒業する。食事の正解探しをやめるための7つの視点', description: '約15,000件の食事記録を見てきた経験をもとに、自分の食生活を整理する考え方と実践方法をまとめました。', price: '500円', image: 'images/note-7-viewpoints.jpg', link: 'https://note.com/ayma_totonoe/n/nb3db906df39c' },
-  { title: 'ダイエット中でも甘いものを楽しみながら身体を整える7つのルール', description: '甘いものを我慢するのではなく、上手につきあうために普段意識している工夫を紹介します。', price: '480円', image: 'images/note-7-rules.jpg', link: 'https://note.com/ayma_totonoe/n/nf1c6b8372775' },
+  { theme: '女性の健康', title: 'PCOSとインスリン抵抗性の関係｜妊娠・検査・食事について看護師が解説', description: 'ガイドラインと看護師の経験をもとに、確認したいことや、食事・生活習慣の見直し方を整理しました。', price: '480円', image: 'images/note-pcos.jpg', link: 'https://note.com/ayma_totonoe/n/n38bc7d477256' },
+  { theme: '食と栄養', title: '何を食べたらいい？から卒業する。食事の正解探しをやめるための7つの視点', description: '約15,000件の食事記録を見てきた経験をもとに、自分の食生活を整理する考え方と実践方法をまとめました。', price: '500円', image: 'images/note-7-viewpoints.jpg', link: 'https://note.com/ayma_totonoe/n/nb3db906df39c' },
+  { theme: '食と栄養', title: 'ダイエット中でも甘いものを楽しみながら身体を整える7つのルール', description: '甘いものを我慢するのではなく、上手につきあうために普段意識している工夫を紹介します。', price: '480円', image: 'images/note-7-rules.jpg', link: 'https://note.com/ayma_totonoe/n/nf1c6b8372775' },
 ];
 
-// Journalに載せる note の無料記事。
+// 執筆サンプルとして、トップとPortfolioページに載せる note の無料記事。
 export const freeNoteArticles = [
-  { title: 'オーソモレキュラーが世間にあまり浸透していない理由', image: 'images/note-orthomolecular.jpg', link: 'https://note.com/ayma_totonoe/n/n683db5589d03' },
-  { title: '３食カップラーメンの患者さんから学んだこと', image: 'images/note-cup-ramen.jpg', link: 'https://note.com/ayma_totonoe/n/n306490ee9ca9' },
-  { title: '甘いものがやめられないのはエネルギー不足のサイン？', image: 'images/note-sweets.jpg', link: 'https://note.com/ayma_totonoe/n/n32e400acaae0' },
+  { theme: '血糖値と食事', title: '誰と食べるかで血糖値は変わる？最新の研究から考えたこと', image: 'images/note-eating-together.jpg', link: 'https://note.com/ayma_totonoe/n/nd1477d87af53' },
+  { theme: '食と栄養', title: '感染症が気になる季節。免疫を支える5つの栄養素と食事の話', image: 'images/note-immunity.jpg', link: 'https://note.com/ayma_totonoe/n/n4cf0c3bc535e' },
+  { theme: '腸と食事', title: 'グルテン＆カゼイン、控えたほうがいい？腸と食事について考えてみる', image: 'images/note-gluten-casein.jpg', link: 'https://note.com/ayma_totonoe/n/n6d0b805d8c55' },
 ];
 
 // 実績一覧。新しい実績は先頭に追加する（トップページには先頭から4件を表示）。

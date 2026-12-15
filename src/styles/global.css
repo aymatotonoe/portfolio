@@ -45,6 +45,7 @@ nav a[aria-current] { border-bottom: 1px solid var(--green); }
 .journal .card img, .notes .card img { aspect-ratio: 1240 / 649; }
 .card .price { font: 20px Georgia, serif; color: var(--green); margin-top: 8px; }
 .more-link { font-size: 13px; }
+.sub { text-align: center; font-size: 22px; margin: 34px 0 14px; }
 .more { text-align: center; margin: 14px 0 0; }
 .cta { text-align: center; background: #e8ebdf; padding: 32px 20px; }
 .cta h2 { margin: 0; font-size: 25px; }

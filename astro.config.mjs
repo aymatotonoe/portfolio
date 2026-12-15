@@ -8,6 +8,7 @@ export default defineConfig({
   redirects: {
     '/contact': contactFormUrl,
     '/links': '/site/',
-    '/service/read': '/site/journal/',
+    '/journal': '/site/portfolio/',
+    '/service/read': '/site/portfolio/',
   },
 });

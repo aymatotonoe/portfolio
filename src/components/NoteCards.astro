@@ -1,9 +1,15 @@
 ---
-import { noteArticles, url } from '../data/content.js';
+import { url } from '../data/content.js';
+const { articles } = Astro.props;
 ---
 <div class="grid notes">
-  {noteArticles.map((article) => <a class="card" href={article.link} target="_blank" rel="noopener">
+  {articles.map((article) => <a class="card" href={article.link} target="_blank" rel="noopener">
     {article.image && <img src={url(article.image)} alt="" loading="lazy" />}
-    <div class="body"><h3>{article.title}</h3><p>{article.description}</p><p class="price">{article.price}</p><span class="more-link">noteで読む →</span></div>
+    <div class="body">
+      <span class="eyebrow">{article.theme}</span><h3>{article.title}</h3>
+      {article.description && <p>{article.description}</p>}
+      {article.price && <p class="price">{article.price}</p>}
+      <span class="more-link">noteで読む →</span>
+    </div>
   </a>)}
 </div>
