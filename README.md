@@ -8,4 +8,5 @@
 
 - 看護師としての経歴と栄養分野での活動を紹介しています。[プロフィール](https://aymatotonoe.github.io/site/about/)
 - 医療・栄養分野のライティングやファクトチェックなど、対応する仕事を紹介しています。[サービス](https://aymatotonoe.github.io/site/service/)
+- 医師向けメールマガジンの記事制作など、執筆の実績を紹介しています。[執筆実績](https://aymatotonoe.github.io/site/portfolio/)
 - noteで公開している食・健康・栄養の記事を、執筆サンプルとして掲載しています。[執筆サンプル](https://aymatotonoe.github.io/site/portfolio/)

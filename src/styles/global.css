@@ -40,7 +40,10 @@ nav a[aria-current] { border-bottom: 1px solid var(--green); }
 .journal, .notes { grid-template-columns: repeat(3, 1fr); }
 .service, .portfolio, .menus { grid-template-columns: repeat(2, 1fr); }
 /* サービスや実績が1件だけのときは、横幅いっぱいのカードで表示する */
-.portfolio .card:only-child { grid-column: 1 / -1; }
+.portfolio .card:only-child, .portfolio .detailed, .portfolio .detailed ~ .card:last-child:nth-child(even) { grid-column: 1 / -1; }
+.card.detailed p, .card.detailed ul { font-size: 14px; margin: 10px 0 0; }
+.card.detailed ul { padding-left: 1.4em; }
+.card.detailed .fine { font-size: 12px; }
 .service .card:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
 .menus .card:first-child { grid-column: 1 / -1; }
 .journal .card img, .notes .card img { aspect-ratio: 1240 / 649; }

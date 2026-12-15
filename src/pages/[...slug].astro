@@ -39,7 +39,7 @@ const current = slug.startsWith('service') ? 'Service' : ({ about: 'About', port
     {slug === 'about' && <><Bio full /><Profile /></>}
     {slug === 'service' && <ServiceCards />}
     {slug === 'portfolio' && <><p>医療・健康・栄養分野の執筆実績と、実際にお読みいただける記事を紹介しています。</p>
-      <h2>執筆実績</h2><PortfolioCards />
+      <h2>執筆実績</h2><PortfolioCards full />
       <h2>執筆サンプル（note）</h2><p>noteで公開している記事です。文章の雰囲気を知りたい方は、こちらをご覧ください。</p>
       <NoteCards articles={freeNoteArticles} />
       <h2>有料記事（note）</h2><p>食事や栄養について、もっと詳しく知りたい方へ。</p>
