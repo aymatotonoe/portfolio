@@ -7,7 +7,7 @@ import ContactLink from '../components/ContactLink.astro';
 import WritingMenus from '../components/WritingMenus.astro';
 import Bio from '../components/Bio.astro';
 import Profile from '../components/Profile.astro';
-import { freeNoteArticles, noteArticles, noteUrl, services, url } from '../data/content.js';
+import { freeNoteArticles, noteArticles, noteUrl, pageDescriptions, services, url } from '../data/content.js';
 
 export function getStaticPaths() {
   const paths = ['about', 'service', 'portfolio', ...services.map((item) => `service/${item.slug}`)];
@@ -20,7 +20,7 @@ const titles = { about: 'About me', service: 'Service', portfolio: 'Portfolio' }
 const title = service?.title || titles[slug];
 const current = slug.startsWith('service') ? 'Service' : ({ about: 'About', portfolio: 'Portfolio' })[slug];
 ---
-<Layout title={title} current={current}>
+<Layout title={title} current={current} description={pageDescriptions[slug]}>
   <article class="detail">
     <div class="breadcrumb"><a href={url()}>Home</a> / {title}</div>
     <h1>{title}</h1>

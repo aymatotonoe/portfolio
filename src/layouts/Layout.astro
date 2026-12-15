@@ -1,8 +1,12 @@
 ---
 import '../styles/global.css';
 import ContactLink from '../components/ContactLink.astro';
-import { noteUrl, url } from '../data/content.js';
-const { title = '', current = '' } = Astro.props;
+import { noteUrl, pageDescriptions, url } from '../data/content.js';
+const { title = '', current = '', description = pageDescriptions.home } = Astro.props;
+const siteName = '西垣まや | 栄養 × 看護師ライター';
+const pageTitle = title ? `${title} | 西垣まや` : siteName;
+const pageUrl = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
+const shareImage = new URL(url('images/ogp.jpg'), Astro.site).href;
 const navigation = [['service/', 'Service'], ['portfolio/', 'Portfolio'], ['about/', 'About']];
 ---
 <!doctype html>
@@ -10,8 +14,21 @@ const navigation = [['service/', 'Service'], ['portfolio/', 'Portfolio'], ['abou
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="栄養・看護師ライター 西垣まやの公式サイト" />
-    <title>{title ? `${title} | 西垣まや` : '西垣まや | 栄養 × 看護師ライター'}</title>
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={pageUrl} />
+    <!-- SNSやLINEでURLを共有したときの表示。画像は public/images/ogp.jpg（1200×630） -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={siteName} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <header>
